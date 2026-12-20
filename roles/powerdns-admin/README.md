@@ -1,4 +1,4 @@
-# `famedly.dns.powerdns-admin` ansible role
+# `entropia.dns.powerdns-admin` ansible role
 
 Deploys a containerized instance of [powerdns-admin](https://github.com/PowerDNS-Admin/PowerDNS-Admin),
 a fully featured web interface for powerdns with various supported auth

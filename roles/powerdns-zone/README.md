@@ -1,4 +1,4 @@
-# `famedly.dns.powerdns-zone` ansible role
+# `entropia.dns.powerdns-zone` ansible role
 
 This role aims to bootstrap an empty zone into powerdns so that it can be
 used immediately without needing to be created using powerdns-admin or

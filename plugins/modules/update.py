@@ -14,7 +14,7 @@ from dataclasses import asdict
 
 LIB_IMP_ERR = None
 try:
-    from ansible_collections.famedly.dns.plugins.module_utils.dnsupdate_utils import *
+    from ansible_collections.entropia.dns.plugins.module_utils.dnsupdate_utils import *
 
     HAS_LIB = True
 except:
@@ -68,7 +68,7 @@ options:
 
 EXAMPLES = r"""
 - name: Set multiple records for a new host
-  famedly.dns.update:
+  entropia.dns.update:
     primary_master: ns0.famedly.de
     zone: myzone.example.com
     tsig_key: <secret>

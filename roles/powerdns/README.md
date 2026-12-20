@@ -1,4 +1,4 @@
-# `famedly.dns.powerdns` ansible collection
+# `entropia.dns.powerdns` ansible collection
 
 ## Overview
 

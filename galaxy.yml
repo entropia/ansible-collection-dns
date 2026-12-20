@@ -1,4 +1,4 @@
-namespace: famedly
+namespace: entropia
 name: dns
 version: 0.1.0
 readme: README.md
@@ -13,3 +13,5 @@ dependencies:
   community.crypto: 1.9.5
   community.docker: 2.0.0
   community.postgres: 1.5.0
+repository: "https://github.com/entropia/ansible-collection-dns"
+issues: "https://github.com/entropia/ansible-collection-dns/issues"

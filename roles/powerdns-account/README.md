@@ -1,4 +1,4 @@
-# `famedly.dns.powerdns-account` ansible role
+# `entropia.dns.powerdns-account` ansible role
 
 This role can be used for configuring powerdns accounts in powerdns-admin,
 setting description, contact and mail contact on an account, enabling you
