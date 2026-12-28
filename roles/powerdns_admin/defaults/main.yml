@@ -61,9 +61,9 @@ powerdns_admin_ldap_group_admins: "cn=admins,ou=groups,{{ powerdns_admin_ldap_ba
 powerdns_admin_ldap_group_operators: "cn=operators,ou=groups,{{ powerdns_admin_ldap_base_dn }}"
 powerdns_admin_ldap_group_users: "cn=users,ou=groups,{{ powerdns_admin_ldap_base_dn }}"
 
-powerdns_database_type: postgres
-powerdns_database_user: pdns-admin
-powerdns_database_password: ~
-powerdns_database_name: pdns-admin
-powerdns_database_host: ~
-powerdns_database_socket: ~
+powerdns_admin_database_type: postgresql
+powerdns_admin_database_user: pdns-admin
+powerdns_admin_database_password: ~
+powerdns_admin_database_name: pdns-admin
+powerdns_admin_database_host: ~
+powerdns_admin_database_socket: ~
