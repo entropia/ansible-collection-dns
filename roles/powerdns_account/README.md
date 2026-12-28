@@ -1,4 +1,4 @@
-# `entropia.dns.powerdns-account` ansible role
+# `entropia.dns.powerdns_account` ansible role
 
 This role can be used for configuring powerdns accounts in powerdns-admin,
 setting description, contact and mail contact on an account, enabling you
@@ -11,7 +11,7 @@ An example is given below for a list of dicts in a variable called `accounts`:
 
 ```yaml
 - include_role:
-    name: powerdns-account
+    name: powerdns_account
   vars:
     powerdns_account_slug: "{{ account.slug }}"
     powerdns_account_description: "{{ account.description }}"

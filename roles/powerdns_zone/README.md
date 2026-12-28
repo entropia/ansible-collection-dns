@@ -1,4 +1,4 @@
-# `entropia.dns.powerdns-zone` ansible role
+# `entropia.dns.powerdns_zone` ansible role
 
 This role aims to bootstrap an empty zone into powerdns so that it can be
 used immediately without needing to be created using powerdns-admin or
@@ -14,7 +14,7 @@ A sample configuration is given below for setting up `demo.example.com`:
 ```yaml
 - hosts: [dns_authoritative]
   roles:
-    - name: powerdns-zone
+    - name: powerdns_zone
       vars:
         powerdns_zone_name: demo.example.com
         powerdns_zone_type: "{{ 'MASTER' if 'dns_primary' in group_names else 'SLAVE' }}"
