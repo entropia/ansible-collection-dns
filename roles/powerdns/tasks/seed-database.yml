@@ -7,10 +7,10 @@
     login_user: "{{ powerdns_backend_postgres_user }}"
     login_password: "{{ powerdns_backend_postgres_password }}"
     login_unix_socket: "{{ powerdns_backend_postgres_host if powerdns_backend_postgres_host[0] == '/' else omit }}"
-  register: postgres_tables_present
+  register: powerdns_postgres_tables_present
 
 - name: Initialize postgres database
-  when: not postgres_tables_present or postgres_tables_present.rowcount | int == 0
+  when: not powerdns_postgres_tables_present or powerdns_postgres_tables_present.rowcount | int == 0
   block:
     - name: Copy initial database schema to target server
       ansible.builtin.copy:

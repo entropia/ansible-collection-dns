@@ -1,13 +1,13 @@
 ---
 
-- name: Ensure system user '{{ powerdns_user }}' for powerdns exists
+- name: Ensure system user for powerdns exists
   ansible.builtin.user:
     name: "{{ powerdns_user }}"
     state: present
     system: true
   register: powerdns_user_info
 
-- name: Ensure base path '{{ powerdns_base_path }}' exists
+- name: Ensure base path exists
   ansible.builtin.file:
     path: "{{ powerdns_base_path }}"
     state: directory
@@ -15,7 +15,7 @@
     group: "{{ powerdns_run_gid }}"
     mode: "0750"
 
-- name: Ensure config path '{{ powerdns_base_path }}' exists
+- name: Ensure config path exists
   ansible.builtin.file:
     path: "{{ powerdns_config_path }}"
     state: directory
@@ -23,7 +23,7 @@
     group: "{{ powerdns_run_gid }}"
     mode: "0750"
 
-- name: Ensure path '{{ powerdns_control_socket_path }}' for powerdns' control socket exists
+- name: Ensure path for powerdns' control socket exists
   ansible.builtin.file:
     path: "{{ powerdns_control_socket_path }}"
     state: directory
@@ -54,7 +54,7 @@
 - name: Make sure the database is populated with the needed tables
   ansible.builtin.import_tasks: seed-database.yml
 
-- name: Ensure docker container with name '{{ powerdns_container_name }}' is started
+- name: Ensure docker container is started
   community.docker.docker_container:
     name: "{{ powerdns_container_name }}"
     image: "{{ powerdns_container_image_ref }}"

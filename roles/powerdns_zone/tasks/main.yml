@@ -17,11 +17,11 @@
       type: "{{ powerdns_zone_type }}"
       account: "{{ powerdns_zone_account }}"
   when: powerdns_zone_database_type == 'postgres'
-  register: zone_upsert_result
+  register: powerdns_zone_upsert_result
 
 - name: Extract internal domain_id for zone
   ansible.builtin.set_fact:
-    zone_domain_id: "{{ zone_upsert_result.query_result[0].id }}"
+    powerdns_zone_domain_id: "{{ powerdns_zone_upsert_result.query_result[0].id }}"
 
 - name: Remove unique index (domain_id, kind) on domainmetadata table
   community.postgresql.postgresql_idx:
@@ -48,11 +48,11 @@
       WHEN NOT MATCHED THEN INSERT (domain_id, kind, content) VALUES (d, k, v)
       WHEN NOT MATCHED BY SOURCE AND EXISTS (SELECT 1 FROM new WHERE (d, k) = (domain_id, kind)) THEN DELETE;
     positional_args:
-      - "{{ zone_domain_id }}"
+      - "{{ powerdns_zone_domain_id }}"
       - "{{ powerdns_zone_metadata | to_json }}"
   when: powerdns_zone_database_type == 'postgres'
 
-- name: Check if SOA record for zone '{{ powerdns_zone_name }}' exists
+- name: Check if SOA record for zone exists
   community.postgresql.postgresql_query:
     login_host: "{{ powerdns_zone_database_host }}"
     login_user: "{{ powerdns_zone_database_user }}"
@@ -64,10 +64,10 @@
         and records.name = %s
         and records.type = 'SOA';
     positional_args:
-      - "{{ zone_domain_id }}"
+      - "{{ powerdns_zone_domain_id }}"
       - "{{ powerdns_zone_name }}"
   changed_when: false
-  register: zone_records_type_soa
+  register: powerdns_zone_records_type_soa
 
 - name: Configure SOA record for zone '{{ powerdns_zone_name }}'
   community.postgresql.postgresql_query:
@@ -79,7 +79,7 @@
       INSERT INTO records (domain_id, name, type, content, ttl, prio, disabled, auth)
       VALUES (%s, %s, 'SOA', %s, 3600, 0, false, true);
     positional_args:
-      - "{{ zone_domain_id }}"
+      - "{{ powerdns_zone_domain_id }}"
       - "{{ powerdns_zone_name }}"
       - "{{ powerdns_zone_soa_content }}"
-  when: powerdns_zone_database_type == 'postgres' and zone_records_type_soa.rowcount|int == 0
+  when: powerdns_zone_database_type == 'postgres' and powerdns_zone_records_type_soa.rowcount|int == 0
