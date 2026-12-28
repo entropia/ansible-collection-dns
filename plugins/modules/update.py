@@ -69,7 +69,7 @@ options:
 EXAMPLES = r"""
 - name: Set multiple records for a new host
   entropia.dns.update:
-    primary_master: ns0.famedly.de
+    primary_master: ns0.example.com
     zone: myzone.example.com
     tsig_key: <secret>
     tsig_algo: <algo> # for example, `hmac-sha256`
